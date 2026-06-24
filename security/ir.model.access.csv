@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_worldcup_match_user,worldcup.match user,model_worldcup_match,base.group_user,1,0,0,0
+access_worldcup_match_admin,worldcup.match admin,model_worldcup_match,base.group_system,1,1,1,1
+access_worldcup_player_user,worldcup.player user,model_worldcup_player,base.group_user,1,1,1,0
+access_worldcup_player_admin,worldcup.player admin,model_worldcup_player,base.group_system,1,1,1,1
+access_worldcup_prediction_user,worldcup.prediction user,model_worldcup_prediction,base.group_user,1,1,1,1
+access_worldcup_prediction_admin,worldcup.prediction admin,model_worldcup_prediction,base.group_system,1,1,1,1
+access_worldcup_group_user,worldcup.group user,model_worldcup_group,base.group_user,1,0,0,0
+access_worldcup_group_admin,worldcup.group admin,model_worldcup_group,base.group_system,1,1,1,1
+access_worldcup_standing_user,worldcup.standing user,model_worldcup_standing,base.group_user,1,0,0,0
+access_worldcup_standing_admin,worldcup.standing admin,model_worldcup_standing,base.group_system,1,1,1,1
+access_worldcup_bug_user,worldcup.bug.report user,model_worldcup_bug_report,base.group_user,1,0,1,0
+access_worldcup_bug_admin,worldcup.bug.report admin,model_worldcup_bug_report,base.group_system,1,1,1,1

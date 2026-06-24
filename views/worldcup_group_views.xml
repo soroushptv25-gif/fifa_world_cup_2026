@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_worldcup_group_list" model="ir.ui.view">
+        <field name="name">worldcup.group.list</field>
+        <field name="model">worldcup.group</field>
+        <field name="arch" type="xml">
+            <list string="Groups">
+                <field name="code"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_worldcup_group_form" model="ir.ui.view">
+        <field name="name">worldcup.group.form</field>
+        <field name="model">worldcup.group</field>
+        <field name="arch" type="xml">
+            <form string="Group">
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                    </group>
+                    <field name="standing_ids">
+                        <list editable="bottom" default_order="position">
+                            <field name="position"/>
+                            <field name="team_name"/>
+                            <field name="country_id"/>
+                            <field name="played"/>
+                            <field name="won"/>
+                            <field name="draw"/>
+                            <field name="lost"/>
+                            <field name="goals_for"/>
+                            <field name="goals_against"/>
+                            <field name="goal_diff"/>
+                            <field name="points"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_worldcup_group" model="ir.actions.act_window">
+        <field name="name">Groups &amp; Standings</field>
+        <field name="res_model">worldcup.group</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No groups yet</p>
+            <p>Group standings are refreshed by the scheduled action once an external
+               data source is configured, or you can add them manually here.</p>
+        </field>
+    </record>
+
+</odoo>

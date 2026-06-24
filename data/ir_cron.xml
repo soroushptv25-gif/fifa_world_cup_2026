@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+      Refreshes external group standings automatically (every 6h).
+      Out of the box it queries TheSportsDB (keyless). Switch source or
+      add credentials via Settings > Technical > System Parameters:
+        worldcup.standings_provider = thesportsdb | football_data
+        worldcup.standings_api_token = <football-data.org token>
+      On any error it logs and keeps the existing standings, so the page
+      never breaks. noupdate=1 so an admin's on/off choice survives upgrades.
+    -->
+    <record id="cron_refresh_standings" model="ir.cron">
+        <field name="name">World Cup: refresh group standings</field>
+        <field name="model_id" ref="model_worldcup_group"/>
+        <field name="state">code</field>
+        <field name="code">model.env['worldcup.match']._import_from_source()
+model._cron_refresh_standings()</field>
+        <field name="interval_number">6</field>
+        <field name="interval_type">hours</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(hours=6)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

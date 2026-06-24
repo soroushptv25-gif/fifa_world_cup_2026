@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============ Shared layout (logo + text + tabs + footer + bug modal) ============ -->
+    <template id="layout" name="World Cup Layout">
+        <t t-call="web.frontend_layout">
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <t t-set="title">FIFA World Cup 2026 — Predictions</t>
+            <t t-set="body_classname" t-value="'wc-body'"/>
+
+            <div class="wc-app">
+                <header class="wc-header">
+                    <a href="/worldcup" class="wc-brand">
+                        <span class="wc-brand-text">FIFA World Cup 2026</span>
+                    </a>
+                    <nav class="wc-nav">
+                        <a href="/worldcup/matches" t-attf-class="wc-tab #{'active' if page_name == 'matches' else ''}">Matches</a>
+                        <a href="/worldcup/scoreboard" t-attf-class="wc-tab #{'active' if page_name == 'scoreboard' else ''}">Scoreboard</a>
+                        <a href="/worldcup/my-stats" t-attf-class="wc-tab #{'active' if page_name == 'mystats' else ''}">My Stats</a>
+                        <a href="/worldcup/rules" t-attf-class="wc-tab #{'active' if page_name == 'rules' else ''}">How to Play</a>
+                    </nav>
+                    <div class="wc-userbox">
+                        <t t-if="is_admin">
+                            <form method="post" action="/worldcup/refresh" class="wc-refresh-form">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <button type="submit" class="wc-chip wc-refresh" title="Pull the latest standings and match results now">🔄 Refresh</button>
+                            </form>
+                        </t>
+                        <t t-if="not is_public and player">
+                            <span class="wc-chip">⚽ <t t-out="player.nickname"/> · <t t-out="player.total_points"/> pts</span>
+                        </t>
+                        <t t-elif="not is_public">
+                            <span class="wc-chip">Welcome!</span>
+                        </t>
+                        <t t-else="">
+                            <a class="wc-chip wc-login" t-attf-href="/web/login?redirect=#{request.httprequest.full_path}">Log in</a>
+                        </t>
+                    </div>
+                </header>
+
+                <main class="wc-main">
+                    <t t-if="request.params.get('bug')">
+                        <div class="wc-alert wc-alert-ok">Thanks! Your bug report was submitted. 🐞</div>
+                    </t>
+                    <t t-if="request.params.get('refreshed')">
+                        <div class="wc-alert wc-alert-ok">Live data refreshed from the source. ✅</div>
+                    </t>
+                    <t t-out="0"/>
+                </main>
+
+                <footer class="wc-footer">
+                    <span>FIFA World Cup 2026 · prediction game · just for fun ⚽</span>
+                    <t t-if="is_admin"> · <a href="/odoo" class="wc-admin-link">Open Odoo backend →</a></t>
+                </footer>
+
+                <!-- Bug report (fixed, bottom-left) -->
+                <button type="button" class="wc-bug-btn" data-bs-toggle="modal" data-bs-target="#wcBugModal">🐞 Report a bug</button>
+                <div class="modal fade" id="wcBugModal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <form method="post" action="/worldcup/bug">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="page_url" t-att-value="request.httprequest.full_path"/>
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Report a bug</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"/>
+                                </div>
+                                <div class="modal-body">
+                                    <t t-if="is_public">
+                                        <p class="text-muted">Please <a t-attf-href="/web/login?redirect=#{request.httprequest.full_path}">log in</a> to report a bug.</p>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="mb-3">
+                                            <label class="form-label">Summary</label>
+                                            <input type="text" name="summary" class="form-control" required="required" placeholder="Short title of the problem"/>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">What happened?</label>
+                                            <textarea name="description" class="form-control" rows="4" placeholder="Steps, what you expected, what you saw"/>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Severity</label>
+                                            <select name="severity" class="form-select">
+                                                <option value="low">Low</option>
+                                                <option value="medium" selected="selected">Medium</option>
+                                                <option value="high">High</option>
+                                            </select>
+                                        </div>
+                                    </t>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                                    <t t-if="not is_public">
+                                        <button type="submit" class="btn btn-success">Submit</button>
+                                    </t>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ============ Home ============ -->
+    <template id="page_home" name="World Cup Home">
+        <t t-call="fifa_world_cup_2026.layout">
+            <section class="wc-hero">
+                <div class="wc-hero-ball">⚽</div>
+                <div class="wc-hero-inner">
+                    <h1>Predict. Score. Win.</h1>
+                    <p>Guess the scores of World Cup 2026 matches, earn points, and climb the leaderboard.</p>
+                    <div class="wc-hero-cta">
+                        <a href="/worldcup/matches" class="btn btn-success btn-lg">Make predictions</a>
+                        <a href="/worldcup/rules" class="btn btn-outline-success btn-lg">How to play</a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="wc-statstrip">
+                <div class="wc-statpill"><span class="wc-statpill-num"><t t-out="player_count"/></span><span>Players</span></div>
+                <div class="wc-statpill"><span class="wc-statpill-num"><t t-out="match_count"/></span><span>Matches</span></div>
+                <div class="wc-statpill"><span class="wc-statpill-num"><t t-out="finished_count"/></span><span>Played</span></div>
+                <div class="wc-statpill"><span class="wc-statpill-num"><t t-out="len(groups)"/></span><span>Groups</span></div>
+            </div>
+
+            <section class="wc-section">
+                <h2 class="wc-h2">Upcoming matches <small class="wc-sub">next 72 hours</small></h2>
+                <t t-if="upcoming">
+                    <div class="wc-match-row">
+                        <t t-foreach="upcoming" t-as="m">
+                            <div class="wc-match-card">
+                                <div class="wc-teams">
+                                    <span class="wc-team"><img t-if="m.home_badge" t-att-src="m.home_badge" class="wc-flag" alt=""/><t t-out="m.home_team"/></span>
+                                    <span class="wc-vs">vs</span>
+                                    <span class="wc-team"><img t-if="m.away_badge" t-att-src="m.away_badge" class="wc-flag" alt=""/><t t-out="m.away_team"/></span>
+                                </div>
+                                <div class="wc-kickoff"><span t-field="m.kickoff" t-options="{'widget': 'datetime'}"/></div>
+                                <div t-attf-class="wc-countdown #{'wc-open' if m.predictions_open else 'wc-locked'}" t-attf-data-kickoff="#{m.kickoff}">
+                                    <t t-if="m.predictions_open">Open</t>
+                                    <t t-else="">🔒 Locked</t>
+                                </div>
+                                <a href="/worldcup/matches" class="btn btn-sm btn-success">Predict</a>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+                <t t-else="">
+                    <p class="text-muted">No matches in the next 72 hours. Check back soon!</p>
+                </t>
+            </section>
+
+            <section class="wc-section">
+                <h2 class="wc-h2">Group standings <small class="wc-live">live</small></h2>
+                <t t-if="groups">
+                    <div class="wc-groups">
+                        <t t-foreach="groups" t-as="g">
+                            <div class="wc-group-card">
+                                <div class="wc-group-head">
+                                    <span class="wc-group-badge"><t t-out="g.code"/></span>
+                                    <h3><t t-out="g.name"/></h3>
+                                </div>
+                                <table class="wc-standing">
+                                    <thead>
+                                        <tr><th>#</th><th class="wc-l">Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="g.standing_ids" t-as="s">
+                                            <tr t-attf-class="#{'wc-qual' if s.position &lt;= 2 else ''}">
+                                                <td><t t-out="s.position"/></td>
+                                                <td class="wc-l"><t t-out="s.team_name"/></td>
+                                                <td><t t-out="s.played"/></td>
+                                                <td><t t-out="s.won"/></td>
+                                                <td><t t-out="s.draw"/></td>
+                                                <td><t t-out="s.lost"/></td>
+                                                <td><t t-out="s.goal_diff"/></td>
+                                                <td class="wc-pts"><t t-out="s.points"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+                <t t-else="">
+                    <p class="text-muted">Standings appear here once the live data source is configured.</p>
+                </t>
+            </section>
+        </t>
+    </template>
+
+    <!-- ============ Matches / prediction form ============ -->
+    <template id="page_matches" name="World Cup Matches">
+        <t t-call="fifa_world_cup_2026.layout">
+            <section class="wc-section">
+                <h2 class="wc-h2">Your predictions</h2>
+
+                <t t-if="not player">
+                    <div class="wc-card wc-join">
+                        <h3>Pick your player nickname</h3>
+                        <p class="text-muted">This is how you'll appear on the scoreboard. It must be unique.</p>
+                        <form method="post" action="/worldcup/join" class="wc-inline-form">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <select name="nickname" class="form-select" required="required">
+                                <option value="">— choose a football legend —</option>
+                                <t t-foreach="available_nicknames" t-as="nm">
+                                    <option t-att-value="nm"><t t-out="nm"/></option>
+                                </t>
+                            </select>
+                            <button type="submit" class="btn btn-success">Join the game</button>
+                        </form>
+                    </div>
+                </t>
+                <t t-else="">
+                    <t t-if="request.params.get('saved')">
+                        <div class="wc-alert wc-alert-ok">Predictions saved! ✅</div>
+                    </t>
+                    <t t-if="matches">
+                        <form method="post" action="/worldcup/predict">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <div class="wc-predict-list">
+                                <t t-foreach="matches" t-as="m">
+                                    <t t-set="pred" t-value="preds.get(m.id)"/>
+                                    <div class="wc-predict-row">
+                                        <div class="wc-predict-team wc-r"><t t-out="m.home_team"/><img t-if="m.home_badge" t-att-src="m.home_badge" class="wc-flag" alt=""/></div>
+                                        <div class="wc-predict-inputs">
+                                            <input type="number" min="0" t-attf-name="home_#{m.id}" class="wc-score"
+                                                   t-att-value="pred and pred.home_score_pred or 0"
+                                                   t-att-disabled="(not m.predictions_open) or None"/>
+                                            <span class="wc-colon">:</span>
+                                            <input type="number" min="0" t-attf-name="away_#{m.id}" class="wc-score"
+                                                   t-att-value="pred and pred.away_score_pred or 0"
+                                                   t-att-disabled="(not m.predictions_open) or None"/>
+                                        </div>
+                                        <div class="wc-predict-team wc-l"><img t-if="m.away_badge" t-att-src="m.away_badge" class="wc-flag" alt=""/><t t-out="m.away_team"/></div>
+                                        <div class="wc-predict-meta">
+                                            <span t-field="m.kickoff" t-options="{'widget': 'datetime'}"/>
+                                            <span t-attf-class="wc-countdown #{'wc-open' if m.predictions_open else 'wc-locked'}" t-attf-data-kickoff="#{m.kickoff}">
+                                                <t t-if="m.predictions_open">Open</t>
+                                                <t t-else="">🔒 Locked</t>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                            <div class="wc-actions">
+                                <button type="submit" class="btn btn-success btn-lg">Save predictions</button>
+                            </div>
+                        </form>
+                    </t>
+                    <t t-else="">
+                        <p class="text-muted">No matches open for prediction right now. Come back within 72 hours of a match.</p>
+                    </t>
+                </t>
+            </section>
+        </t>
+    </template>
+
+    <!-- ============ Scoreboard ============ -->
+    <template id="page_scoreboard" name="World Cup Scoreboard">
+        <t t-call="fifa_world_cup_2026.layout">
+            <section class="wc-section">
+                <h2 class="wc-h2">🏆 Scoreboard</h2>
+                <div class="wc-table-wrap">
+                    <table class="wc-scoreboard">
+                        <thead>
+                            <tr><th>#</th><th class="wc-l">Player</th><th>Exact</th><th>Played</th><th>Points</th></tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="players" t-as="p">
+                                <tr t-attf-class="#{'wc-me' if (player and p.id == player.id) else ''}">
+                                    <td>
+                                        <t t-if="p_index == 0"><span class="wc-medal">🥇</span></t>
+                                        <t t-elif="p_index == 1"><span class="wc-medal">🥈</span></t>
+                                        <t t-elif="p_index == 2"><span class="wc-medal">🥉</span></t>
+                                        <t t-else=""><t t-out="p_index + 1"/></t>
+                                    </td>
+                                    <td class="wc-l"><t t-out="p.nickname"/></td>
+                                    <td><t t-out="p.exact_count"/></td>
+                                    <td><t t-out="p.prediction_count"/></td>
+                                    <td class="wc-pts"><t t-out="p.total_points"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+                <t t-if="not players">
+                    <p class="text-muted">No players yet. Be the first to join!</p>
+                </t>
+            </section>
+            <t t-if="player">
+                <div class="wc-me-sticky">
+                    <span>Your rank: <strong>#<t t-out="player.rank"/></strong></span>
+                    <span class="wc-me-name"><t t-out="player.nickname"/></span>
+                    <span><strong><t t-out="player.total_points"/></strong> pts</span>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- ============ My stats ============ -->
+    <template id="page_mystats" name="World Cup My Stats">
+        <t t-call="fifa_world_cup_2026.layout">
+            <section class="wc-section">
+                <h2 class="wc-h2">My stats</h2>
+                <t t-if="not player">
+                    <div class="wc-card wc-join">
+                        <h3>Pick your player nickname</h3>
+                        <p class="text-muted">Join the game to start predicting and tracking your stats.</p>
+                        <form method="post" action="/worldcup/join" class="wc-inline-form">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <select name="nickname" class="form-select" required="required">
+                                <option value="">— choose a football legend —</option>
+                                <t t-foreach="available_nicknames" t-as="nm">
+                                    <option t-att-value="nm"><t t-out="nm"/></option>
+                                </t>
+                            </select>
+                            <button type="submit" class="btn btn-success">Join the game</button>
+                        </form>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="wc-stats-grid">
+                        <div class="wc-stat"><span class="wc-stat-num"><t t-out="player.total_points"/></span><span class="wc-stat-lbl">Total points</span></div>
+                        <div class="wc-stat"><span class="wc-stat-num">#<t t-out="player.rank"/></span><span class="wc-stat-lbl">Scoreboard rank</span></div>
+                        <div class="wc-stat"><span class="wc-stat-num"><t t-out="player.exact_count"/></span><span class="wc-stat-lbl">Exact scores</span></div>
+                        <div class="wc-stat"><span class="wc-stat-num"><t t-out="player.wrong_count"/></span><span class="wc-stat-lbl">Wrong guesses</span></div>
+                        <div class="wc-stat"><span class="wc-stat-num"><t t-out="player.diff_count"/></span><span class="wc-stat-lbl">Winner + difference</span></div>
+                        <div class="wc-stat"><span class="wc-stat-num"><t t-out="player.winner_count"/></span><span class="wc-stat-lbl">Winner only</span></div>
+                    </div>
+
+                    <h3 class="wc-h3">Your predictions</h3>
+                    <div class="wc-table-wrap">
+                        <table class="wc-scoreboard">
+                            <thead>
+                                <tr><th class="wc-l">Match</th><th>Your guess</th><th>Result</th><th>Points</th></tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="player.prediction_ids" t-as="pr">
+                                    <tr>
+                                        <td class="wc-l"><t t-out="pr.match_id.name"/></td>
+                                        <td><t t-out="pr.home_score_pred"/> : <t t-out="pr.away_score_pred"/></td>
+                                        <td>
+                                            <t t-if="pr.match_id.state == 'finished'"><t t-out="pr.match_id.home_score"/> : <t t-out="pr.match_id.away_score"/></t>
+                                            <t t-else="">—</t>
+                                        </td>
+                                        <td class="wc-pts"><t t-out="pr.points"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                    <t t-if="not player.prediction_ids">
+                        <p class="text-muted">You haven't made any predictions yet. <a href="/worldcup/matches">Start now →</a></p>
+                    </t>
+                </t>
+            </section>
+        </t>
+    </template>
+
+    <!-- ============ How to play / rules ============ -->
+    <template id="page_rules" name="World Cup Rules">
+        <t t-call="fifa_world_cup_2026.layout">
+            <section class="wc-section wc-rules">
+                <h2 class="wc-h2">How to play</h2>
+                <ol class="wc-steps">
+                    <li><strong>Pick a nickname</strong> — your identity on the scoreboard (must be unique).</li>
+                    <li><strong>Predict scores</strong> for matches kicking off within the next 72 hours.</li>
+                    <li><strong>Lock-in</strong> — predictions freeze 12 hours before kick-off, so decide early!</li>
+                    <li><strong>Earn points</strong> after each match and rise up the leaderboard.</li>
+                </ol>
+
+                <h3 class="wc-h3">Scoring</h3>
+                <div class="wc-table-wrap wc-rules-table">
+                    <table class="wc-scoreboard">
+                        <thead><tr><th class="wc-l">Outcome</th><th>Points</th></tr></thead>
+                        <tbody>
+                            <tr><td class="wc-l">Exact score (you said 2–1, it was 2–1)</td><td class="wc-pts">3</td></tr>
+                            <tr><td class="wc-l">Correct winner and goal difference (said 2–1, it was 3–2)</td><td class="wc-pts">2</td></tr>
+                            <tr><td class="wc-l">Correct winner only</td><td class="wc-pts">1</td></tr>
+                            <tr><td class="wc-l">Wrong winner</td><td class="wc-pts">0</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-muted">The player with the most points at the end wins the prize. Good luck! ⚽</p>
+            </section>
+        </t>
+    </template>
+
+</odoo>

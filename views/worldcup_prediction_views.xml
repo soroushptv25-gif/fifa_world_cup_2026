@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_worldcup_prediction_list" model="ir.ui.view">
+        <field name="name">worldcup.prediction.list</field>
+        <field name="model">worldcup.prediction</field>
+        <field name="arch" type="xml">
+            <list string="Predictions"
+                  decoration-success="points == 3"
+                  decoration-info="points == 2"
+                  decoration-warning="points == 1">
+                <field name="kickoff"/>
+                <field name="match_id"/>
+                <field name="player_id"/>
+                <field name="home_score_pred" string="Home"/>
+                <field name="away_score_pred" string="Away"/>
+                <field name="is_locked" string="Locked"/>
+                <field name="points"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_worldcup_prediction_form" model="ir.ui.view">
+        <field name="name">worldcup.prediction.form</field>
+        <field name="model">worldcup.prediction</field>
+        <field name="arch" type="xml">
+            <form string="Prediction">
+                <sheet>
+                    <group>
+                        <group string="Match">
+                            <field name="match_id"/>
+                            <field name="player_id"/>
+                            <field name="kickoff" readonly="1"/>
+                            <field name="is_locked"/>
+                        </group>
+                        <group string="Your Guess">
+                            <field name="home_score_pred" readonly="is_locked"/>
+                            <field name="away_score_pred" readonly="is_locked"/>
+                            <field name="points" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_worldcup_prediction" model="ir.actions.act_window">
+        <field name="name">Predictions</field>
+        <field name="res_model">worldcup.prediction</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

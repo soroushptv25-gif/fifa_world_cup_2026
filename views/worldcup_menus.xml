@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Top-level app menu (shows as an app tile near the others). -->
+    <menuitem id="menu_worldcup_root"
+              name="World Cup 2026"
+              web_icon="fifa_world_cup_2026,static/description/icon.png"
+              sequence="50"/>
+
+    <menuitem id="menu_worldcup_matches"
+              name="Matches"
+              parent="menu_worldcup_root"
+              action="action_worldcup_match"
+              sequence="10"/>
+
+    <menuitem id="menu_worldcup_scoreboard"
+              name="Scoreboard"
+              parent="menu_worldcup_root"
+              action="action_worldcup_scoreboard"
+              sequence="20"/>
+
+    <menuitem id="menu_worldcup_predictions"
+              name="Predictions"
+              parent="menu_worldcup_root"
+              action="action_worldcup_prediction"
+              sequence="30"/>
+
+    <menuitem id="menu_worldcup_groups"
+              name="Groups &amp; Standings"
+              parent="menu_worldcup_root"
+              action="action_worldcup_group"
+              sequence="40"/>
+
+    <menuitem id="menu_worldcup_bugs"
+              name="Bug Reports"
+              parent="menu_worldcup_root"
+              action="action_worldcup_bug"
+              sequence="50"/>
+
+    <!-- Quick link to open the player-facing website -->
+    <record id="action_worldcup_website" model="ir.actions.act_url">
+        <field name="name">Open Player Website</field>
+        <field name="url">/worldcup</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_worldcup_website"
+              name="Open Website"
+              parent="menu_worldcup_root"
+              action="action_worldcup_website"
+              sequence="5"/>
+
+</odoo>

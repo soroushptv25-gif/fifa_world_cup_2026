@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_worldcup_bug_list" model="ir.ui.view">
+        <field name="name">worldcup.bug.report.list</field>
+        <field name="model">worldcup.bug.report</field>
+        <field name="arch" type="xml">
+            <list string="Bug Reports" decoration-danger="severity == 'high'" decoration-muted="state == 'done'">
+                <field name="create_date"/>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="severity"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_worldcup_bug_form" model="ir.ui.view">
+        <field name="name">worldcup.bug.report.form</field>
+        <field name="model">worldcup.bug.report</field>
+        <field name="arch" type="xml">
+            <form string="Bug Report">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="user_id"/>
+                        <field name="severity"/>
+                        <field name="page_url" widget="url"/>
+                    </group>
+                    <field name="description"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_worldcup_bug" model="ir.actions.act_window">
+        <field name="name">Bug Reports</field>
+        <field name="res_model">worldcup.bug.report</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

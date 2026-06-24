@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Real World Cup 2026 group-stage fixtures (final matchday). On a live server
+     these are kept up to date automatically by the importer (Refresh button or
+     the scheduled action) once a data source/key is configured. -->
+<odoo>
+    <data noupdate="1">
+
+        <record id="m_b_bih_qat" model="worldcup.match">
+            <field name="home_team">Bosnia and Herzegovina</field><field name="away_team">Qatar</field>
+            <field name="group_name">Group B</field><field name="kickoff">2026-06-24 19:00:00</field>
+        </record>
+        <record id="m_c_mar_hai" model="worldcup.match">
+            <field name="home_team">Morocco</field><field name="away_team">Haiti</field>
+            <field name="group_name">Group C</field><field name="kickoff">2026-06-25 02:00:00</field>
+        </record>
+        <record id="m_c_sco_bra" model="worldcup.match">
+            <field name="home_team">Scotland</field><field name="away_team">Brazil</field>
+            <field name="group_name">Group C</field><field name="kickoff">2026-06-25 02:00:00</field>
+        </record>
+        <record id="m_a_rsa_kor" model="worldcup.match">
+            <field name="home_team">South Africa</field><field name="away_team">South Korea</field>
+            <field name="group_name">Group A</field><field name="kickoff">2026-06-25 05:00:00</field>
+        </record>
+        <record id="m_a_cze_mex" model="worldcup.match">
+            <field name="home_team">Czechia</field><field name="away_team">Mexico</field>
+            <field name="group_name">Group A</field><field name="kickoff">2026-06-25 05:00:00</field>
+        </record>
+        <record id="m_e_cuw_civ" model="worldcup.match">
+            <field name="home_team">Curaçao</field><field name="away_team">Côte d'Ivoire</field>
+            <field name="group_name">Group E</field><field name="kickoff">2026-06-26 00:00:00</field>
+        </record>
+        <record id="m_e_ecu_ger" model="worldcup.match">
+            <field name="home_team">Ecuador</field><field name="away_team">Germany</field>
+            <field name="group_name">Group E</field><field name="kickoff">2026-06-26 00:00:00</field>
+        </record>
+        <record id="m_f_tun_ned" model="worldcup.match">
+            <field name="home_team">Tunisia</field><field name="away_team">Netherlands</field>
+            <field name="group_name">Group F</field><field name="kickoff">2026-06-26 03:00:00</field>
+        </record>
+        <record id="m_f_jpn_swe" model="worldcup.match">
+            <field name="home_team">Japan</field><field name="away_team">Sweden</field>
+            <field name="group_name">Group F</field><field name="kickoff">2026-06-26 03:00:00</field>
+        </record>
+        <record id="m_d_tur_usa" model="worldcup.match">
+            <field name="home_team">Türkiye</field><field name="away_team">USA</field>
+            <field name="group_name">Group D</field><field name="kickoff">2026-06-26 06:00:00</field>
+        </record>
+        <record id="m_d_par_aus" model="worldcup.match">
+            <field name="home_team">Paraguay</field><field name="away_team">Australia</field>
+            <field name="group_name">Group D</field><field name="kickoff">2026-06-26 06:00:00</field>
+        </record>
+        <record id="m_i_nor_fra" model="worldcup.match">
+            <field name="home_team">Norway</field><field name="away_team">France</field>
+            <field name="group_name">Group I</field><field name="kickoff">2026-06-26 19:00:00</field>
+        </record>
+        <record id="m_i_sen_irq" model="worldcup.match">
+            <field name="home_team">Senegal</field><field name="away_team">Iraq</field>
+            <field name="group_name">Group I</field><field name="kickoff">2026-06-26 19:00:00</field>
+        </record>
+        <record id="m_h_cpv_ksa" model="worldcup.match">
+            <field name="home_team">Cabo Verde</field><field name="away_team">Saudi Arabia</field>
+            <field name="group_name">Group H</field><field name="kickoff">2026-06-27 00:00:00</field>
+        </record>
+        <record id="m_h_uru_esp" model="worldcup.match">
+            <field name="home_team">Uruguay</field><field name="away_team">Spain</field>
+            <field name="group_name">Group H</field><field name="kickoff">2026-06-27 00:00:00</field>
+        </record>
+        <record id="m_g_nzl_bel" model="worldcup.match">
+            <field name="home_team">New Zealand</field><field name="away_team">Belgium</field>
+            <field name="group_name">Group G</field><field name="kickoff">2026-06-27 03:00:00</field>
+        </record>
+        <record id="m_g_egy_irn" model="worldcup.match">
+            <field name="home_team">Egypt</field><field name="away_team">Iran</field>
+            <field name="group_name">Group G</field><field name="kickoff">2026-06-27 03:00:00</field>
+        </record>
+        <record id="m_l_pan_eng" model="worldcup.match">
+            <field name="home_team">Panama</field><field name="away_team">England</field>
+            <field name="group_name">Group L</field><field name="kickoff">2026-06-27 21:00:00</field>
+        </record>
+        <record id="m_l_cro_gha" model="worldcup.match">
+            <field name="home_team">Croatia</field><field name="away_team">Ghana</field>
+            <field name="group_name">Group L</field><field name="kickoff">2026-06-27 21:00:00</field>
+        </record>
+        <record id="m_k_col_por" model="worldcup.match">
+            <field name="home_team">Colombia</field><field name="away_team">Portugal</field>
+            <field name="group_name">Group K</field><field name="kickoff">2026-06-27 23:30:00</field>
+        </record>
+        <record id="m_k_cod_uzb" model="worldcup.match">
+            <field name="home_team">DR Congo</field><field name="away_team">Uzbekistan</field>
+            <field name="group_name">Group K</field><field name="kickoff">2026-06-27 23:30:00</field>
+        </record>
+        <record id="m_j_alg_aut" model="worldcup.match">
+            <field name="home_team">Algeria</field><field name="away_team">Austria</field>
+            <field name="group_name">Group J</field><field name="kickoff">2026-06-28 02:00:00</field>
+        </record>
+        <record id="m_j_jor_arg" model="worldcup.match">
+            <field name="home_team">Jordan</field><field name="away_team">Argentina</field>
+            <field name="group_name">Group J</field><field name="kickoff">2026-06-28 02:00:00</field>
+        </record>
+
+    </data>
+</odoo>

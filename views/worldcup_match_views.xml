@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_worldcup_match_list" model="ir.ui.view">
+        <field name="name">worldcup.match.list</field>
+        <field name="model">worldcup.match</field>
+        <field name="arch" type="xml">
+            <list string="Matches"
+                  decoration-success="state == 'finished'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="kickoff"/>
+                <field name="home_team"/>
+                <field name="away_team"/>
+                <field name="group_name" optional="show"/>
+                <field name="stage" optional="hide"/>
+                <field name="result_str" string="Result"/>
+                <field name="state"/>
+                <field name="predictions_open" string="Open" optional="show"/>
+                <field name="prediction_count" string="Predictions" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_worldcup_match_form" model="ir.ui.view">
+        <field name="name">worldcup.match.form</field>
+        <field name="model">worldcup.match</field>
+        <field name="arch" type="xml">
+            <form string="Match">
+                <header>
+                    <button name="action_finish" type="object" string="Mark as Finished"
+                            class="btn-primary" invisible="state == 'finished'"/>
+                    <button name="action_reset" type="object" string="Reset to Scheduled"
+                            invisible="state != 'finished'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="scheduled,finished"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Fixture">
+                            <field name="home_team"/>
+                            <field name="away_team"/>
+                            <field name="group_name"/>
+                            <field name="stage"/>
+                            <field name="kickoff"/>
+                            <field name="predictions_open"/>
+                            <field name="hours_to_kickoff"/>
+                        </group>
+                        <group string="Final Result">
+                            <field name="home_score"/>
+                            <field name="away_score"/>
+                            <field name="event_ref" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Predictions">
+                            <field name="prediction_ids" readonly="1">
+                                <list>
+                                    <field name="player_id"/>
+                                    <field name="home_score_pred"/>
+                                    <field name="away_score_pred"/>
+                                    <field name="points"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_worldcup_match_search" model="ir.ui.view">
+        <field name="name">worldcup.match.search</field>
+        <field name="model">worldcup.match</field>
+        <field name="arch" type="xml">
+            <search string="Matches">
+                <field name="home_team"/>
+                <field name="away_team"/>
+                <field name="group_name"/>
+                <filter name="upcoming_72h" string="Next 72h" domain="[('is_upcoming_72h', '=', True)]"/>
+                <filter name="open_predictions" string="Open for Predictions" domain="[('predictions_open', '=', True)]"/>
+                <separator/>
+                <filter name="scheduled" string="Scheduled" domain="[('state', '=', 'scheduled')]"/>
+                <filter name="finished" string="Finished" domain="[('state', '=', 'finished')]"/>
+                <group name="group_by">
+                    <filter name="group_grp" string="Group" context="{'group_by': 'group_name'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_worldcup_match" model="ir.actions.act_window">
+        <field name="name">Matches</field>
+        <field name="res_model">worldcup.match</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_worldcup_match_search"/>
+        <field name="context">{'search_default_upcoming_72h': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No matches yet</p>
+            <p>Use the Refresh button on the website, or the scheduled action, to import
+               fixtures from the data source — or add them manually here.</p>
+        </field>
+    </record>
+
+</odoo>
